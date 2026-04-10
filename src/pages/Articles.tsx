@@ -4,7 +4,7 @@ import { getBlogs } from "../data/";
 import { getIcon } from "../utils/iconMap";
 import type { Blog } from "../types/";
 import EmptyState from "../components/EmptyState";
-
+import { NavLink } from "react-router-dom";
 // --- Mini Card (closed state) ---
 const MiniCard = ({ blog, onClick }: { blog: Blog; onClick: () => void }) => {
   const Icon = getIcon(blog.icon as string);
@@ -89,10 +89,13 @@ const FeaturedCard = ({
             <Clock size={12} />
             {blog.readTime}
           </span>
-          <ArrowUpRight
-            size={16}
-            className="group-hover:text-white transition-colors"
-          />
+
+          <NavLink to={`/article/${blog.id}`}>
+            <ArrowUpRight
+              size={16}
+              className="group-hover:text-white transition-colors"
+            />
+          </NavLink>
         </div>
       </div>
     </div>

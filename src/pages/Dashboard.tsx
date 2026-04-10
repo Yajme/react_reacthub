@@ -13,6 +13,7 @@ import {
   Play,
 } from "lucide-react";
 import { getBlogs } from "../data";
+import { NavLink } from "react-router-dom";
 const metricData = [
   { id: 1, label: "articles", value: 50, Icon: FileText },
   { id: 2, label: "Authors", value: 12, Icon: User },
@@ -51,12 +52,12 @@ bg-[radial-gradient(circle_at_top_right,_var(--tw-gradient-stops))]
             Written by core team members and industry experts.
           </p>
           <div className="flex gap-8 items-center ml-8">
-            <a href="#" className="btn btn--primary">
+            <NavLink to="/article" className="btn btn--primary">
               Explore Articles &rarr;
-            </a>
-            <a href="#" className="btn btn--secondary">
+            </NavLink>
+            <NavLink to="/playground" className="btn btn--secondary">
               Try Playground
-            </a>
+            </NavLink>
           </div>
         </div>
       </div>
@@ -130,10 +131,12 @@ bg-[radial-gradient(circle_at_top_right,_var(--tw-gradient-stops))]
                           <Clock size={12} />
                           {blog.readTime}
                         </span>
-                        <ArrowUpRight
-                          size={16}
-                          className="group-hover:text-indigo-400 transition-colors duration-200"
-                        />
+                        <NavLink to={`/article/${blog.id}`}>
+                          <ArrowUpRight
+                            size={16}
+                            className="group-hover:text-indigo-400 transition-colors duration-200"
+                          />
+                        </NavLink>
                       </div>
                     </div>
                   </div>
@@ -155,7 +158,8 @@ bg-[radial-gradient(circle_at_top_right,_var(--tw-gradient-stops))]
                 {recent.map((blog) => {
                   const Icon = iconMap[blog.icon as string] ?? iconMap["Zap"];
                   return (
-                    <div
+                    <NavLink
+                      to={`/article/${blog.id}`}
                       key={blog.id}
                       className="bg-white/5 border border-white/10 rounded-2xl p-4 flex items-start gap-4 hover:border-white/20 transition-all duration-300 cursor-pointer group"
                     >
@@ -183,7 +187,7 @@ bg-[radial-gradient(circle_at_top_right,_var(--tw-gradient-stops))]
                           ))}
                         </div>
                       </div>
-                    </div>
+                    </NavLink>
                   );
                 })}
               </div>
