@@ -1,0 +1,65 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap");
+@import "tailwindcss";
+
+@theme {
+  --font-inter: "Inter", sans-serif;
+}
+
+@layer base {
+  html {
+    @apply scroll-smooth scroll-p-16;
+  }
+
+  body {
+    @apply overflow-x-hidden font-inter text-zinc-800/80 text-base bg-slate-950;
+  }
+
+  .container {
+    @apply max-w-7xl w-full mx-auto px-4;
+  }
+
+  h1 {
+    @apply font-bold;
+    font-size: clamp(1.75rem, 5vw, 3rem);
+  }
+  h2 {
+    @apply font-bold;
+    font-size: clamp(1.5rem, 4vw, 2.5rem);
+  }
+  h3 {
+    @apply font-bold;
+    font-size: clamp(1.25rem, 3vw, 2rem);
+  }
+  h4 {
+    @apply font-bold;
+    font-size: clamp(1.1rem, 2.5vw, 1.75rem);
+  }
+  h5 {
+    @apply font-bold;
+    font-size: clamp(1rem, 2vw, 1.5rem);
+  }
+  h6 {
+    @apply font-bold;
+    font-size: clamp(0.9rem, 1.5vw, 1.25rem);
+  }
+  p {
+    @apply leading-relaxed;
+    font-size: clamp(0.875rem, 1.5vw, 1rem);
+  }
+  small {
+    @apply leading-relaxed;
+    font-size: clamp(0.75rem, 1vw, 0.875rem);
+  }
+}
+
+@utility btn {
+  @apply inline-block px-6 py-4 rounded-2xl font-medium w-fit text-center duration-300 cursor-pointer;
+}
+
+@utility btn--primary {
+  @apply bg-indigo-700 text-white hover:bg-indigo-500 hover:text-black transition border border-indigo-700/20;
+}
+
+@utility btn--secondary {
+  @apply bg-slate-800 text-white border border-slate-700;
+}
